@@ -1,0 +1,6 @@
+# GitHub Pages proje sitesinde (…/kasmap/) bu dosya tarayıcılar tarafından OKUNMAZ; yalnızca alan adı kökünde (veya özel alan adında) geçerlidir.
+# Site haritasını Search Console'dan elle gönderin: https://cgunduz473-ux.github.io/kasmap/sitemap.xml
+User-agent: *
+Allow: /
+
+Sitemap: https://cgunduz473-ux.github.io/kasmap/sitemap.xml
