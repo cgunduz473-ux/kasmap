@@ -1,0 +1,29 @@
+name: site yayini
+on:
+  push:
+    branches: [cgunduz473-ux-patch-1]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: cgunduz473-ux-patch-1, path: p }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: m }
+      - run: |
+          cat p/site.tgz.a? > site.tgz
+          echo "1b9e6f6eb58b5adf097df5b5778b2bd8ea79c92692ce40fbce1cd95f2721eab3  site.tgz" | sha256sum -c
+          tar xzf site.tgz -C m
+          touch m/.nojekyll
+          cd m
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Hareket sayfalari yayinlandi"
+          git push
+      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
