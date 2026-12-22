@@ -1,0 +1,1 @@
+let r;export const readModel=()=>r??=fetch(new URL("./figure.glb",import.meta.url)).then(r=>{if(!r.ok)throw new Error("model");return r.arrayBuffer()});
