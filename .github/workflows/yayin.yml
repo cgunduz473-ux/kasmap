@@ -1,0 +1,27 @@
+name: site yayini
+on:
+  push:
+    branches: [cgunduz473-ux-patch-4]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: p }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: m }
+      - run: |
+          echo "90283eff45ea051b865b50e7cb1392498ba43b4bc3a0cedbab3185a3d2b16601  p/site.tgz" | sha256sum -c
+          cd m
+          tar xzf ../p/site.tgz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "1RM hesaplama sayfasi (7 dil)"
+          git push
+      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
