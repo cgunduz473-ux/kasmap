@@ -1,0 +1,27 @@
+name: site yayini
+on:
+  push:
+    branches: [cgunduz473-ux-patch-5]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: p }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: m }
+      - run: |
+          echo "fb0646f954813f961a4695822c5a449bf084e75a5f65da0126ab55168866971e  p/site.tgz" | sha256sum -c
+          cd m
+          tar xzf ../p/site.tgz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Google Play baglantisi"
+          git push
+      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
